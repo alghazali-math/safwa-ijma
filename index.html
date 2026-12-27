@@ -5123,7 +5123,7 @@ $('list').addEventListener('click',async e=>{
  if(f){const id=+f.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);saveFav();render();const el=$('m'+id);if(el)el.classList.add('open');toast(fav.has(id)?'أُضيفت إلى المفضلة':'أُزيلت من المفضلة');return}
  const c=e.target.closest('[data-copy]');
  if(c){const it=ITEMS.find(x=>x.id===+c.dataset.copy);
-  const txt=`${it.q}\n\n${isStd(it.book)?'الحكم الذي حُكي فيه الإجماع':'الحكم'}: ${it.hukm}\n`+it.naql.map(n=>`\nقال ${n.who}: «${n.t}» (${n.ref})`).join('')+(it.dalil?`\n\nالدليل: ${it.dalil.t} (${it.dalil.ref})`:'')+(it.note?`\n\nملاحظة: ${it.note}`:'')+(it.nat?`\n\n${it.deg==='R'?'نتيجة الموسوعة كما طُبعت':isStd(it.book)?'استدراك موسوعة الإجماع: الإجماع غير متحقق':'نتيجة دراسة الإجماع'}: «${it.nat.t}» (${it.nat.ref})`:'')+(it.deg?`\nدرجة الخلاف: ${DEG[it.deg]}`+(DEGL[it.deg]?`\n${DEGL[it.deg]}`:''):'')+`\n\nالمصدر: ${it.src.map(s=>s.name+(s.url?' '+s.url:'')).join('\n')}`;
+  const txt=`${it.q}\n\n${isStd(it.book)?'الحكم الذي حُكي فيه الإجماع':'الحكم'}: ${it.hukm}\n`+it.naql.map(n=>`\nقال ${n.who}: «${n.t}» (${n.ref})`).join('')+(it.dalil?`\n\nالدليل: ${it.dalil.t} (${it.dalil.ref})`:'')+(it.note?`\n\nملاحظة: ${it.note}`:'')+(it.tanbih?`\n\nتنبيه: ${it.tanbih}`:'')+(it.nat?`\n\n${it.deg==='R'?'نتيجة الموسوعة كما طُبعت':isStd(it.book)?'استدراك موسوعة الإجماع: الإجماع غير متحقق':'نتيجة دراسة الإجماع'}: «${it.nat.t}» (${it.nat.ref})`:'')+(it.deg?`\nدرجة الخلاف: ${DEG[it.deg]}`+(DEGL[it.deg]?`\n${DEGL[it.deg]}`:''):'')+`\n\nالمصدر: ${it.src.map(s=>s.name+(s.url?' '+s.url:'')).join('\n')}`;
   try{await navigator.clipboard.writeText(txt);toast('نُسخت المسألة مع مصدرها')}catch(err){toast('تعذّر النسخ على هذا الجهاز')}}
 });
 if(location.hash)_apply();else render();
