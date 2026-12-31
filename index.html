@@ -774,6 +774,19 @@ mark { background: #fdf0b8; color: inherit; border-radius: 3px; padding: 0 2px; 
 .foot-links a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(164, 129, 31, .35); }
 .foot-links a:hover { border-bottom-color: var(--gold); }
 
+/* ------------------------------------------------------ صفحة حول الموقع */
+.aboutpage { max-width: 620px; margin: 0 auto; }
+.aboutpage .calli { margin-bottom: 22px; }
+.aboutpage .calli-t { font-size: clamp(28px, 7.6vw, 40px); margin: 6px 0 2px; }
+.aboutcard { text-align: center; padding: clamp(26px, 7vw, 44px) clamp(18px, 5vw, 34px); }
+.about-book { font: 700 clamp(22px, 6vw, 30px)/1.6 Amiri, serif; color: var(--ink); margin: 0; }
+.about-rule { display: block; width: 74px; height: 1px; margin: 16px auto; background: var(--gold-soft); position: relative; }
+.about-rule::after {
+  content: ""; position: absolute; inset-inline-start: 50%; top: -2.5px; width: 6px; height: 6px;
+  margin-inline-start: -3px; background: var(--gold); border-radius: 1px; transform: rotate(45deg);
+}
+.about-by { font-size: clamp(14px, 3.9vw, 16px); line-height: 1.9; color: var(--ink-2); margin: 0; }
+
 @media print {
   .frame-c, .issuepage::before, .frame::before { background: none; border: 0; }
   .medal { box-shadow: none; background: #fff; color: #000; border-color: #999; }
@@ -809,9 +822,8 @@ mark { background: #fdf0b8; color: inherit; border-radius: 3px; padding: 0 2px; 
 <nav class="bottomnav" id="bottomnav" aria-label="تنقّل سريع"></nav>
 
 <footer class="foot">
-  <p class="foot-note" id="footNote"></p>
   <p class="foot-credit">صفوة الإجماع، مجرّدة من النزاع.</p>
-  <p class="foot-links"><a href="#/how">كيف تُقرأ المسألة</a> · <a href="#/key">دليل الرموز</a> · <a href="#/notes">ملاحظاتي</a></p>
+  <p class="foot-links"><a href="#/how">كيف تُقرأ المسألة</a> · <a href="#/key">دليل الرموز</a> · <a href="#/notes">ملاحظاتي</a> · <a href="#/about">حول الموقع</a></p>
 </footer>
 
 <script>
@@ -1700,6 +1712,18 @@ window.SAFWA_MANIFEST={"title":"صفوة الإجماع، مجرّدة من ال
       "</div>";
   }
 
+  /* ------------------------------------------------ صفحة حول الموقع */
+  /* الاسم هنا وحده: لا يظهر في الرئيسية ولا في التذييل. */
+  function viewAbout() {
+    setTitle("حول الموقع");
+    return '<div class="aboutpage">' + calli("حول الموقع") +
+      '<section class="aboutcard frame frame-c">' +
+      '<p class="about-book">صفوة الإجماع، مجرّدة من النزاع</p>' +
+      '<span class="about-rule" aria-hidden="true"></span>' +
+      '<p class="about-by">جمع وإعداد: عبد الرحمن سلطان الغزالي</p>' +
+      "</section></div>";
+  }
+
   function viewKey() {
     setTitle("دليل الرموز");
     var rows = (M.legend || []).map(function (g) {
@@ -2028,6 +2052,7 @@ window.SAFWA_MANIFEST={"title":"صفوة الإجماع، مجرّدة من ال
     if (!path.length) { show(viewHome()); return; }
     if (path[0] === "key") { show(viewKey()); return; }
     if (path[0] === "how") { show(viewHow()); return; }
+    if (path[0] === "about") { show(viewAbout()); return; }
     if (path[0] === "search") {
       var qt = q.get("q") || "";
       var tks = tokens(qt);
@@ -2154,12 +2179,6 @@ window.SAFWA_MANIFEST={"title":"صفوة الإجماع، مجرّدة من ال
   });
 
   /* -------------------------------------------------------------- التشغيل */
-  var foot = document.getElementById("footNote");
-  if (foot && M.source) {
-    foot.textContent = "المصدر: ملف البيانات المعتمد — " + ar(M.source.issues_in_file) +
-      " " + form(M.source.issues_in_file, "masala") + " في " + ar((M.source.parts_in_file || []).length) + " جزءًا · بناء " +
-      (M.generated_ar || M.generated) + " · بصمة الملف " + M.source.sha256_16;
-  }
   window.addEventListener("hashchange", render);
   render();
 })();
