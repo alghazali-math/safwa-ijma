@@ -513,6 +513,8 @@ mark { background: #fdf0b8; color: inherit; border-radius: 3px; padding: 0 2px; 
 .lbtn:hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 0 1px rgba(244, 227, 173, .4), 0 12px 26px -14px rgba(8, 16, 34, 1); }
 .lbtn:active { transform: translateY(1px); }
 .lb-art { flex: 0 0 auto; width: 78px; height: 78px; display: block; position: relative; }
+/* أيقونة المتن أثقل بصريًا من الاستدراك: تُصغَّر داخل إطارها حتى تتوازن معها */
+.lbtn-main .lb-art-img { transform: scale(.88); }
 .lb-art-img, .lb-art svg { position: relative; z-index: 1; }
 .lb-art svg, .lb-art-img { width: 78px; height: 78px; display: block; }
 .lb-spk { flex: 0 0 auto; width: 30px; height: 30px; color: #f0d9a0; display: block; opacity: .98; }
